@@ -1,0 +1,51 @@
+ro.telephony.ril.config=simactivation
+
+hwc.overlay.enable=0
+hwc.virtual.gcu.enable=0
+
+# Vivante EGL always reports EGL_BUFFER_AGE_EXT = 1 (real age is 3 with triple
+# buffering) -> HWUI partial redraws left stale areas (flickering toolbars).
+# Patched HWUI takes the age from the window's BufferQueue instead.
+debug.hwui.window_buffer_age=true
+
+# Keep the compiled GL programs of every app (patched HWUI)
+debug.hwui.program_cache=true
+# and create the GL context of an app while it starts
+debug.hwui.early_init=true
+
+# Wait for a queued frame which the GPU is still drawing until 6 ms before the vsync (patched SurfaceFlinger)
+debug.sf.latch_margin_ns=6000000
+# and apply resizes of windows at once
+debug.sf.early_sync=true
+# and give a layer's previous buffer back to the app when the next one is latched: the
+# hwcomposer has finished reading it by then (patched SurfaceFlinger)
+ro.sf.release_buffer_on_latch=1
+# Let an app hold one more buffer so that it can prepare its next frame while the GPU
+# draws the current one: the HWC1 adapter still returns the displayed buffer late (patched SurfaceFlinger)
+debug.sf.max_dequeued_buffers=3
+
+debug.falsing_log=true
+debug.falsing_logcat=true
+
+# Stock camera HAL hands video frames to the encoder as raw fds (L style):
+# run OMX in mediaserver, next to the camera, so the fds stay valid.
+media.stagefright.codecremote=false
+
+# Radio (values from stock G361F build.prop)
+# run_composite.sh enables the Samsung IPC channels (ssipc_misc ssipc_ch_enable) before the CP boots
+# only when this is true; without it umts_ipc0/umts_rfs0 never receive anything (RADIO_UNAVAILABLE).
+ro.cmd.ssipc_enable=true
+persist.radio.rem.enable=0
+ril.stk.sim.profile=FFFFFFFF7F0F009F7F00001FE200000003
+ril.stk.usim.profile=FFFFFFFF7F9F00DFFF00001FE2000000C3E00000000148005100000000080000
+
+# Pie: no egl.cfg; the loader looks for libEGL_<ro.hardware.egl>.so
+ro.hardware.egl=MRVL
+
+# Pie: the kernel sdcardfs is the old Samsung one (rejects Pie mount options);
+# use the FUSE sdcard daemon (sdcard_fuse_oreo.patch)
+ro.sys.sdcardfs=false
+
+# Compile installed/updated apps with two threads (installd runs in the background cpuset,
+# cores 0-1): the UI keeps two cores during Play Store installs
+dalvik.vm.dex2oat-threads=2

@@ -1,0 +1,13 @@
+# FM radio: the FM app (system_app) loads libfmhal, which asks MarvellWirelessDaemon through
+# /data/misc/wireless/socket_daemon to power the FM part of the SD8777 combo chip. Nothing else
+# uses that socket (Wi-Fi and Bluetooth power go through other paths).
+allow mwirelessd mwireless_data_file:dir create_dir_perms;
+allow mwirelessd mwireless_data_file:sock_file create_file_perms;
+allow mwirelessd mwireless_data_file:file create_file_perms;
+allow system_app mwireless_data_file:dir search;
+allow system_app mwireless_data_file:sock_file write;
+allow system_app mwirelessd:unix_stream_socket connectto;
+allow system_app mwirelessd:unix_dgram_socket sendto;
+# The FM HAL then talks to the FM core directly through /dev/mfmchar0 (HCI-style commands).
+allow system_app mrvl_wireless_device:chr_file rw_file_perms;
+allowxperm system_app mrvl_wireless_device:chr_file ioctl { 0x0000-0xffff };

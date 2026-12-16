@@ -1,0 +1,5 @@
+# Widevine L3 (optional add-on): the CDM keeps its certificate and licences in /data/vendor/mediadrm.
+# Pie's policy has no type for it, so the folder was vendor_data_file and the CDM couldn't initialise.
+type mediadrm_vendor_data_file, file_type, data_file_type;
+allow hal_drm_default mediadrm_vendor_data_file:dir create_dir_perms;
+allow hal_drm_default mediadrm_vendor_data_file:file create_file_perms;

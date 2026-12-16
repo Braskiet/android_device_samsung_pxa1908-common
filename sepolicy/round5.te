@@ -1,0 +1,25 @@
+# Round 5: enforcing exercise run (2026-11-12)
+
+# init chowns the HWC vsync node in rc
+allow init sysfs_mrvl_vsync:file setattr;
+
+# DRM HAL probes vndbinder although it serves nothing there
+dontaudit hal_drm_default vndbinder_device:chr_file rw_file_perms;
+
+# init lowers the foreground LMK levels after boot (init.pxa1908.rc)
+allow init sysfs_lowmemorykiller:file w_file_perms;
+
+# TWRP leaves unlabelled files in /cache/recovery after every flash; restorecon_recursive skips
+# the dir once its digest is recorded, so let system_server delete them as AOSP intends.
+allow system_server unlabeled:file unlink;
+
+# Marvell libraries with text relocations (libippsp, libarac): the audio HAL (audio.primary.mrvl ->
+# libacoustic) and the software HEVC decoder in media.codec need execmod, or dlopen fails and the
+# primary audio module never loads (no sound at all). Pie does not log this denial.
+allow { hal_audio_default mediacodec } system_file:file execmod;
+
+# The modem diag daemon (permissive domain) polls the USB gadget state ~once a second; the denials
+# were logged every time (~57 audit lines/min). Allow the two harmless reads.
+allow mrvl_tel sysfs_android_usb:dir search;
+allow mrvl_tel sysfs_android_usb:file r_file_perms;
+allow mrvl_tel self:netlink_kobject_uevent_socket { create bind read };

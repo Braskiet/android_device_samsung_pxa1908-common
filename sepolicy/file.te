@@ -1,0 +1,14 @@
+type sysfs_camera, fs_type, sysfs_type;
+type gps_data_file, file_type, data_file_type;
+# Labels the stock firmware stored on its own partitions (/efs, /NVM). Declared so they map to
+# known types instead of "unlabeled"; the partitions themselves are never relabelled.
+type app_efs_file, file_type;
+type cpk_efs_file, file_type;
+type imei_efs_file, file_type;
+type prov_efs_file, file_type;
+type sec_efs_file, file_type;
+type wifi_efs_file, file_type;
+type nvm_data_file, file_type;
+type teesst_data_file, file_type;
+# /data/misc/wireless: MarvellWirelessDaemon's control socket (socket_daemon), used by the FM HAL
+type mwireless_data_file, file_type, data_file_type;
