@@ -5,6 +5,8 @@ genfscon sysfs /devices/platform/soc.2/d4000000.apb/d4037000.i2c/i2c-2/2-0030/88
 
 # Panel backlight and notification LED (lights HAL)
 genfscon sysfs /devices/platform/ktd2801-bl.24/backlight                                              u:object_r:sysfs_leds:s0
+# SM-G531F: KTD3102 backlight driver
+genfscon sysfs /devices/platform/ktd3102-bl.24/backlight                                              u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/platform/soc.2/d4000000.apb/d4037000.i2c/i2c-2/2-0030/88pm88x-rgb.0/leds      u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/platform/soc.2/d4000000.apb/d4037000.i2c/i2c-2/2-0030/88pm88x-rgb.1/leds      u:object_r:sysfs_leds:s0
 genfscon sysfs /devices/platform/soc.2/d4000000.apb/d4037000.i2c/i2c-2/2-0030/88pm88x-rgb.2/leds      u:object_r:sysfs_leds:s0
@@ -34,6 +36,8 @@ genfscon sysfs /devices/platform/soc.2/d4200000.axi/mmp-disp/power              
 genfscon sysfs /devices/platform/soc.2/d4200000.axi/fbbase.3/power                                     u:object_r:sysfs_mrvl_pm:s0
 genfscon sysfs /devices/platform/soc.2/d4200000.axi/d4209000.vdma/power                                 u:object_r:sysfs_mrvl_pm:s0
 genfscon sysfs /devices/platform/soc.2/d4000000.apb/d4013800.i2c/i2c-3/3-0050/input/input1/enabled         u:object_r:sysfs_mrvl_pm:s0
+# SM-G531F: runtime PM of the BT541 touchscreen (the power HAL switches it with the display)
+genfscon sysfs /devices/platform/soc.2/d4000000.apb/d4013800.i2c/i2c-3/3-0020/power                       u:object_r:sysfs_mrvl_pm:s0
 
 # HWC vsync (surfaceflinger)
 genfscon sysfs /devices/platform/soc.2/d4200000.axi/fbbase.3/vsync                                     u:object_r:sysfs_mrvl_vsync:s0

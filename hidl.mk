@@ -80,10 +80,12 @@ PRODUCT_PACKAGES += \
 # NFC (Broadcom BCM20795): LineageOS wrapper around nfc_nci.bcm2079x, which is the open-source
 # halimpl (hardware/broadcom/nfc, ro.hardware.nfc_nci.bcm2079x=default). The Lollipop Samsung
 # blob (nfc_nci.bcm2079x.PXA19xx) and Pie's libnfc-nci disagreed (unexpected NCI responses).
+ifneq ($(PXA1908_NO_BCM_NFC),true)
 PRODUCT_PACKAGES += \
     android.hardware.nfc@1.0-impl-bcm \
     android.hardware.nfc@1.0-service \
     nfc_nci.bcm2079x.default
+endif
 
 # Wi-Fi: no vendor HAL (BOARD_WLAN_DEVICE unset -> libwifi-hal fallback, which fails IWifi
 # start). Without IWifi in the manifest the framework runs wificond + supplicant only; the
