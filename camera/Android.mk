@@ -48,7 +48,12 @@ LOCAL_ADDITIONAL_DEPENDENCIES := \
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
+ifneq ($(TARGET_STOCK_CAMERA_HAL),)
+# a device with its own stock HAL (path from the top of the source tree)
+LOCAL_PREBUILT_MODULE_FILE := $(TARGET_STOCK_CAMERA_HAL)
+else
 LOCAL_SRC_FILES := camera.stock.so
+endif
 LOCAL_EXPORT_C_INCLUDE_DIRS := $(LOCAL_PATH)/include
 
 LOCAL_MODULE := camera.stock
